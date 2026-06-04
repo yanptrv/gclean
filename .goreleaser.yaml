@@ -1,0 +1,40 @@
+version: 2
+
+project_name: gclean
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - binary: gclean
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+
+brews:
+  - repository:
+      owner: yanptrv
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    homepage: https://github.com/yanptrv/gclean
+    description: "Interactive multi-repo git cleaner — reset clean repos to their default branch"
+    license: MIT
