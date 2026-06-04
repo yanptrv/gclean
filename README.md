@@ -9,23 +9,7 @@ which ones drifted off `master`/`main` or have uncommitted changes, then lets
 you pick the clean ones to reset back to the default branch — fetch, checkout,
 fast-forward — **all in parallel, with live per-repo progress**.
 
-```
-▌gclean · /Users/you/work
-
-dirty  comments-service                    CT-63498-enrich-comment-email-subject
-clean  mobile-react                        CT-63236-Bottomsheet-hotfix
-dirty  solution                            master
-
-  ↑/↓ move · 1-4 toggle by number · space toggle · a all · i invert · esc clear · enter confirm · q quit
-
->  1 [x] mobile-react                        CT-63236-Bottomsheet-hotfix
-   2 [ ] membership-service                  master
-   3 [x] portal                              master
-   4 [ ] workflow                            master
-
-mobile-react                        ✓ master (+12 commits)
-portal                              ✓ master (up to date)
-```
+![demo](demo/demo.gif)
 
 ## Install
 

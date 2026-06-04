@@ -1,6 +1,6 @@
 BINARY := gclean
 
-.PHONY: build test lint install clean
+.PHONY: build test lint install clean demo
 
 build:
 	go build -o $(BINARY) .
@@ -17,3 +17,7 @@ install: build
 clean:
 	rm -f $(BINARY)
 	rm -rf dist
+
+demo: build
+	chmod +x demo/setup.sh
+	vhs demo/demo.tape
