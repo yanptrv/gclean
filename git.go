@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"os"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -9,6 +10,10 @@ import (
 
 func git(dir string, args ...string) (string, error) {
 	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
+	cmd.Env = append(os.Environ(),
+		"GIT_TERMINAL_PROMPT=0",
+		"GIT_SSH_COMMAND=ssh -oBatchMode=yes -oStrictHostKeyChecking=accept-new",
+	)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = &out
@@ -59,6 +64,19 @@ func defaultBranch(dir string) string {
 		return "master"
 	}
 	return "main"
+}
+
+func behindDefault(dir string) int {
+	branch := defaultBranch(dir)
+	out, err := git(dir, "rev-list", "--count", branch+"..origin/"+branch)
+	if err != nil {
+		return 0
+	}
+	n, err := strconv.Atoi(out)
+	if err != nil {
+		return 0
+	}
+	return n
 }
 
 func isDefaultBranchName(branch string) bool {

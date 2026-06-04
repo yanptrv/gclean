@@ -160,6 +160,9 @@ func (m selectorModel) View() string {
 			box = "[x]"
 		}
 		line := fmt.Sprintf(" %2d %s %-35s %s", i+1, box, r.Name, r.Branch)
+		if r.Behind > 0 {
+			line += fmt.Sprintf(" ↓%d", r.Behind)
+		}
 		line = ansi.Truncate(line, m.width-2, "")
 		if i == m.cursor {
 			b.WriteString(cursorStyle.Render(">" + line))

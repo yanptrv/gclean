@@ -127,7 +127,11 @@ func listingLine(r Repo) string {
 	if r.Dirty {
 		state = errStyle.Render("dirty")
 	}
-	return fmt.Sprintf("%s  %-35s %s", state, r.Name, r.Branch)
+	line := fmt.Sprintf("%s  %-35s %s", state, r.Name, r.Branch)
+	if r.Behind > 0 {
+		line += behindStyle.Render(fmt.Sprintf(" ↓%d", r.Behind))
+	}
+	return line
 }
 
 func usage() {

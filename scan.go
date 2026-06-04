@@ -13,6 +13,7 @@ type Repo struct {
 	Branch     string
 	Dirty      bool
 	LastCommit int64
+	Behind     int
 }
 
 func (r Repo) OffDefault() bool {
@@ -28,6 +29,7 @@ func scanRepo(path string) Repo {
 		Branch:     branch,
 		Dirty:      dirty,
 		LastCommit: lastCommitUnix(path),
+		Behind:     behindDefault(path),
 	}
 }
 

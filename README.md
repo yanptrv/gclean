@@ -63,6 +63,21 @@ you and exits.
 Dirty repos are never modified. Updates use `merge --ff-only`, so a diverged
 local default branch fails loudly instead of silently merging.
 
+Repos whose default branch is behind the last-fetched `origin` ref show a
+`↓N` marker in the listing and picker. Note this reflects your **last
+fetch/pull/push** of that branch, not the remote's live state — a repo
+without the marker may still pull new commits.
+
+### Authentication
+
+gclean shells out to your real `git`, so it works with whatever auth your
+repos already use — SSH keys/agent or HTTPS credential helpers. It never
+prompts: interactive prompts can't work with 8 parallel fetches, so they're
+disabled and surface as `✗ failed` instead. New SSH host keys are
+auto-accepted (`accept-new`); changed host keys still fail hard. If a repo
+fails with a permission error, set up `ssh-add --apple-use-keychain` (SSH) or
+`gh auth setup-git` (HTTPS) once and rerun.
+
 ### Keys
 
 | key | action |

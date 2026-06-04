@@ -138,6 +138,30 @@ func TestUpdateRepoFastForwards(t *testing.T) {
 	}
 }
 
+func TestBehindCountsFetchedCommits(t *testing.T) {
+	parent := t.TempDir()
+	origin := initRepo(t, parent, "origin-b", "master", "2025-01-01T10:00:00")
+
+	clone := filepath.Join(parent, "clone-b")
+	rungit(t, parent, "clone", "-q", origin, clone)
+
+	if got := scanRepo(clone).Behind; got != 0 {
+		t.Fatalf("fresh clone should be 0 behind, got %d", got)
+	}
+
+	commit(t, origin, "one")
+	commit(t, origin, "two")
+
+	if got := scanRepo(clone).Behind; got != 0 {
+		t.Fatalf("before fetch, local refs know nothing: want 0, got %d", got)
+	}
+
+	rungit(t, clone, "fetch", "-q", "origin")
+	if got := scanRepo(clone).Behind; got != 2 {
+		t.Fatalf("after fetch, want 2 behind, got %d", got)
+	}
+}
+
 func TestUpdateRepoReportsFailure(t *testing.T) {
 	parent := t.TempDir()
 	repo := initRepo(t, parent, "no-remote", "master", "2025-01-01T10:00:00")

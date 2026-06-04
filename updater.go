@@ -117,9 +117,10 @@ func (m updaterModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 var (
-	okStyle  = lipgloss.NewStyle().Foreground(lipgloss.Color("2"))
-	errStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("1"))
-	dimStyle = lipgloss.NewStyle().Faint(true)
+	okStyle     = lipgloss.NewStyle().Foreground(lipgloss.Color("2"))
+	errStyle    = lipgloss.NewStyle().Foreground(lipgloss.Color("1"))
+	behindStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("3"))
+	dimStyle    = lipgloss.NewStyle().Faint(true)
 )
 
 func (m updaterModel) View() string {
